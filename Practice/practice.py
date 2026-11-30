@@ -1,14 +1,65 @@
-def intro(n):
-    if n<=0:
-        return
-    print(n)
-    intro(n-1)
-num=int(input("Enter a number in which the sequence will start with: "))
+from abc import ABC,abstractmethod
+
+class SmartDevice(ABC):
+    
+    def show_device(self,name):
+        print("What is your name: ",name)
+
+    @abstractmethod
+    def turn_on(self):
+        pass 
+
+class SmartLight(SmartDevice):
+
+    def turn_on(self):
+        print("Smart Device is ON")
+
+class SmartFan(SmartDevice):
+
+    def turn_on(self):
+        print("Smart Fan is ON")
+
+class SmartSpeaker(SmartDevice):
+
+    def turn_on(self):
+        print("Smart Speaker is ON")
 
 
-intro(num)
+Light=SmartLight()
+Fan=SmartFan()
+Speaker=SmartSpeaker()
 
-print("https://docs.google.com/forms/d/e/1FAIpQLSc1nmeKxujxjaZuvxV39dWdhk1rBEcRhjP1-PMyb-UiTfP_0A/viewscore?viewscore=AE0zAgCn2xmqtnyH_Y88Z9c6zRR0YbCXLehTkgzsPJepGsn2u2Em9E_8o8XmJ-DwiocB48I")
+Light.show_device("Living Room light")
+Light.turn_on()
+
+Fan.show_device("Living room fan")
+Fan.turn_on()
+
+Speaker.show_device("Theater Speakers")
+Speaker.turn_on()
+
+class SecurityCam:
+
+    def check_status():
+        print("Cam recording")
+
+class DoorLock:
+
+    def check_status():
+        print("Door lock is locked")
+
+Security=[SecurityCam(),DoorLock()]
+
+for safe in Security:
+    safe.check_status()
+
+
+
+
+
+
+
+    
 
 
        

@@ -15,4 +15,3 @@ class child(Father):
         
         self.weight=weight
         super().__init__(self.hair_colour,self.height)
-    
